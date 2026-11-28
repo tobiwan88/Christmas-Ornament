@@ -194,6 +194,19 @@ Renders (`renders/`, SolidCraft, translucent look = colour with opacity 0.5 on t
 `v4_section_trunk.png` (section y 8.013 through the trunk and snaps S1 and S2), `v4_section_snap_S1.png` (detail of snap S1: hook, bump, recess, gap), `v4_section_long.png` (section x 35.013, tip to trunk bottom: fingers, button post, tower).
 The renders show the final geometry only: tolerance and print effects are not visible. The camera views use the world frame of the design (back view = +z).
 
+## 10a. Native drawings (SolidCraft drawing module, 2026-11-28)
+
+A3 landscape, third angle projection (template default), one sheet per part, title block filled (rev v4, "Part drawing", created by left empty). Every dimension is a measured model dimension (no typed text). The per-part designs were rebuilt in SolidCraft from the v4 generator command lists (STEP and STL cannot be imported there), so the drawings follow the v4 model, not the STEP files. Not printed yet: all numbers are model values.
+
+| File | Shows |
+|---|---|
+| `drawings/native/TREE01_tray.pdf` / `.png` | Plan from the open side with hang hole dia 3.00 and tower R4.10; section A (x=35) with front wall 1.60, ledge 4.00, clear height 17.40, depth 19.00; section B (y=7, 5:1) with trunk width 33.50, rim wall 1.60, bump height 2.40; detail C (cone, dia 2.40 / 0.80); detail D (snap S1: bump 0.55 proud, 6.00 long); notes with print orientation and snap numbers. |
+| `drawings/native/TREE01_lid.pdf` / `.png` | Plan from the plate side (finger openings, SW1 U-slot, tower notch R4.30) and from the skirt side (tip pockets dia 3.00); section A (x=35) with skirt height 15.10 and hinge R1.00; section B (y=8, 4:1) through snap tabs: tab 1.20, recess 0.35; details C (finger F2: width 5.00, length 13.70, opening 6.60) and D (SW1: tab 4.60, slit 0.80, relief dia 1.60); sections E (y=85, finger thickness 1.00, plate 2.60, slit 0.80) and F (y=22: skirt 1.55, membrane 1.00); notes (as-modelled frame, printed flipped plate down, support enforcers in the 3 finger openings). |
+| `drawings/native/TREE01_spacer.pdf` / `.png` | Side view (length 12.00, OD 4.90), axial section A, end view (OD 4.90, ID 2.50), print notes. |
+| `cad/native/tree01_{tray,lid,spacer}_part.sc` | The SolidCraft designs with their drawings (open in SolidCraft). |
+
+Limits of these drawings: the plan views carry no cutting-plane lines (the section and detail markers are saved with the views, only the detail frames C/D print); the overall width and height of the plans are only in the notes (the overall dimension tool refuses outlines with rounded corners); the lid sheet has no dimension for the pry lip (10 x 2.5, in the notes) or for the snap slits (0.8, from the model, shown on the finger and SW1 details); the tray sheet has no cone height (1.6). The lid ID cell is TREE01-HSG-LID, the spacer cell TREE01-SPCR (cell width limit).
+
 ## 11. Proposed wording for the engineer's docs (agents do not edit them)
 
 - DECISIONS: "D38 | 2026-11-28 | Housing concept A v4: Bambu PLA Translucent (FDM) tray + 4-snap lid (tab 1.2, engagement 0.25) with 3 spring fingers, outside 77.5 x 112.5 x 21.7 mm accepted, 2 printed spacers OD 4.9 / ID 2.5 x 12.0 replace the brass standoffs, M2 x 16 metal screws + thin nuts carry GND (D31 reworded), snap stress and SW1 hinge stress above the DFM targets until coupon and datasheet | hardware/housing/HOUSING.md | 2-snap coupon, SW1 datasheet, bring-up GND check".
