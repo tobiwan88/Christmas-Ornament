@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+
+source "Kconfig.zephyr"
+
+menu "TREE-01 Ornament Configuration"
+
+choice TREE_HW_VARIANT
+	prompt "Hardware power variant"
+	default TREE_HW_VARIANT_A
+
+config TREE_HW_VARIANT_A
+	bool "Variant A (2x AAA alkaline, no USB-C charger)"
+	help
+	  Rule 8: VBUS_DET (P1.10) and CHG_STAT (P0.00) configured as plain
+	  inputs with no pull and no SENSE wake.
+
+config TREE_HW_VARIANT_B
+	bool "Variant B (Li-ion pouch + MCP73831 USB-C charger)"
+	help
+	  Rule 7 & 9: Enable VBUS_DET wake and debounced CHG_STAT monitoring
+	  once VDD is stable.
+
+endchoice
+
+config TREE_ENABLE_DCDC
+	bool "Enable nRF54L internal DC/DC regulator (Rule 13)"
+	default n
+	help
+	  Rule 13 (D35): Keep disabled (LDO mode) until DECA/DECRF ripple and
+	  radio receive sensitivity pass bench measurement.
+
+config TREE_LFCLK_RC_FALLBACK
+	bool "Allow LFRC fallback if LFXO drift exceeds limit (Rule 15)"
+	default n
+	help
+	  Rule 15 (D35): Build-time switch if matrix edge coupling affects
+	  the 32.768 kHz crystal beyond bench limits.
+
+config TREE_BLE_SLEEP_ADV_INTERVAL_MS
+	int "Default BLE advertising interval during sleep window (ms)"
+	default 2000
+	range 0 10000
+	help
+	  Slow BLE advertising interval across the 24h cycle so a phone can
+	  connect anytime (0 = OFF in sleep, SW1 wake only); adjustable via BLE settings.
+
+config TREE_SIM_BRIDGE
+	bool "Enable JSON telemetry & command bridge for Three.js visualizer"
+	default n
+	depends on SHELL && TREE_SIM_BACKEND
+	help
+	  Emits periodic @SIM JSON telemetry frames on console stdout and registers
+	  sim shell commands for the Three.js 3D visualizer.
+
+endmenu

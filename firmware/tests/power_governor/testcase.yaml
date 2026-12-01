@@ -1,0 +1,7 @@
+tests:
+  tree01.power_governor:
+    platform_allow:
+      - native_sim/native/64
+    tags:
+      - power
+      - governor

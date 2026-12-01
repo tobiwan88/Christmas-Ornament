@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config TREE_POWER
+	bool "TREE-01 power state machine, VBAT SAADC, and SW1 handler"
+	default y
+	depends on TREE_MATRIX && TREE_SETTINGS && TREE_SCHEDULE
+	help
+	  Enable TPS63900 SEL sequencing, VBAT monitoring with Rule 5/14 pacing,
+	  2.0 V pack cut-off, SW1 short/long press, and autonomy estimation.

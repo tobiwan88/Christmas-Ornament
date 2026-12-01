@@ -1,0 +1,21 @@
+/*
+ * Copyright (c) 2026 TREE-01
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <nordic/nrf54l10_cpuapp.dtsi>
+#include "tree_01_common.dtsi"
+
+/ {
+	compatible = "tree,tree_01_nrf54l10-cpuapp";
+	model = "TREE-01 Christmas Ornament (nRF54L10)";
+
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+		zephyr,sram = &cpuapp_sram;
+	};
+};
+
+#include <vendor/nordic/nrf54l10_cpuapp_partition.dtsi>

@@ -1,0 +1,41 @@
+manifest:
+  version: "0.13"
+
+  self:
+    path: Christmas-Ornament/firmware
+
+  remotes:
+    - name: ncs
+      url-base: https://github.com/nrfconnect
+
+  projects:
+    - name: nrf
+      remote: ncs
+      repo-path: sdk-nrf
+      revision: v3.4.2
+      import:
+        name-blocklist:
+          - matter
+          - openthread
+          - nrf_wifi
+          - hostap
+          - wfa-qt-control-app
+          - azure-sdk-for-c
+          - cirrus
+          - memfault-firmware-sdk
+          - psa-arch-tests
+          - tf-m-tests
+          - cmock
+          - lvgl
+          - loramac-node
+          - canopennode
+          - chre
+          - fatfs
+          - hal_st
+          - hal_tdk
+          - hal_wurthelektronik
+          - liblc3
+          - libsbc
+          - edtt
+          - dhara
+          - percepio

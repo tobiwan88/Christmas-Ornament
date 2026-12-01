@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config TREE_MATRIX
+	bool "TREE-01 charlieplex LED matrix driver"
+	default n
+	select NRFX_TIMER if SOC_SERIES_NRF54L && !TREE_SIM_BACKEND
+	help
+	  Enable the TREE-01 8-line charlieplex LED matrix driver and
+	  average-current power governor.
+
+config TREE_SIM_BACKEND
+	bool "Use simulation backend for TREE-01 hardware I/O"
+	depends on TREE_MATRIX
+	default y if ARCH_POSIX
+	help
+	  Simulate GPIO/TPS_SEL/ADC hardware operations instead of accessing
+	  physical devicetree pins.
