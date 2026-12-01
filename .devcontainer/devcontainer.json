@@ -1,0 +1,39 @@
+{
+  "name": "TREE-01 Ornament (NCS v3.4.2)",
+  "build": {
+    "dockerfile": "../firmware/docker/Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "zephyr",
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/Christmas-Ornament,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace/Christmas-Ornament",
+
+  "mounts": [
+    "source=tree01-ncs-workspace,target=/workspace,type=volume"
+  ],
+
+  "remoteEnv": {
+    "ZEPHYR_BASE": "/workspace/zephyr",
+    "SHELL": "/bin/bash"
+  },
+
+  "postStartCommand": "bash -lc 'if [ ! -f /workspace/.west/config ]; then mkdir -p /workspace/.west && printf \"[manifest]\\npath = Christmas-Ornament/firmware\\nfile = west.yml\\n\" > /workspace/.west/config && cd /workspace && west update --narrow -o=--depth=1 && west zephyr-export && west packages pip --install; fi'",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "trond-snekvik.devicetree",
+        "trond-snekvik.kconfig",
+        "marus25.cortex-debug",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "C_Cpp.default.compilerPath": "/usr/bin/gcc",
+        "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

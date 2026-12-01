@@ -1,0 +1,35 @@
+board:
+  name: tree_01
+  full_name: TREE-01 Christmas Ornament
+  vendor: tree
+  socs:
+    - name: nrf54l10
+    - name: nrf54l15
+runners:
+  run_once:
+    '--recover':
+      - runners:
+          - nrfutil
+        run: first
+        groups:
+          - boards:
+              - tree_01/nrf54l10/cpuapp
+              - tree_01/nrf54l15/cpuapp
+    '--erase':
+      - runners:
+          - jlink
+          - nrfutil
+        run: first
+        groups:
+          - boards:
+              - tree_01/nrf54l10/cpuapp
+              - tree_01/nrf54l15/cpuapp
+    '--reset':
+      - runners:
+          - jlink
+          - nrfutil
+        run: last
+        groups:
+          - boards:
+              - tree_01/nrf54l10/cpuapp
+              - tree_01/nrf54l15/cpuapp

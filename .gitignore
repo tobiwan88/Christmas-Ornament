@@ -17,3 +17,9 @@ hardware/*/datasheets/*
 
 # local render output (Blender scene, frames, video, about 800 MB): generated, not part of the hardware record
 /render/
+
+# local NCS west workspace & firmware build artifacts
+firmware/.ncs/
+firmware/build/
+firmware/twister-out*/
+

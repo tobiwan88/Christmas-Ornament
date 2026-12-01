@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config TREE_EFFECTS
+	bool "TREE-01 festive LED effects engine"
+	default y
+	depends on TREE_MATRIX && TREE_SETTINGS
+	help
+	  Enable zero-heap integer LED effect generators using physical LED
+	  coordinates from tree_matrix_gen.h.

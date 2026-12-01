@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config TREE_BLE
+	bool "TREE-01 BLE GATT protocol and advertising manager"
+	default y
+	depends on TREE_SETTINGS && TREE_SCHEDULE && TREE_POWER
+	help
+	  Enable TREE-01 binary protocol codecs and Zephyr BLE GATT service.

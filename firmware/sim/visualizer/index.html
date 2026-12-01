@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TREE-01 — 3D Firmware &amp; Hardware Visualizer</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.170.0",
+        "three/addons/": "https://esm.sh/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="layout">
+    <main class="viewport-pane">
+      <div id="canvas-host"></div>
+
+      <header class="hud-top">
+        <div class="brand">
+          <span class="dot" id="conn-dot"></span>
+          <strong>TREE-01</strong>
+          <span class="sub">nRF54L10 · native_sim</span>
+        </div>
+        <div class="camera-bar">
+          <button data-cam="front">Front (B)</button>
+          <button data-cam="back">Back (A)</button>
+          <button data-cam="threeq" class="active">3/4</button>
+          <button data-cam="side">Side Gap</button>
+          <button id="btn-orbit">Auto-Orbit</button>
+        </div>
+      </header>
+
+      <section class="hud-telemetry">
+        <div class="metric">
+          <span class="label">State</span>
+          <span class="value badge" id="val-mode">BOOT</span>
+        </div>
+        <div class="metric">
+          <span class="label">Local Time</span>
+          <span class="value" id="val-time">--:--:--</span>
+        </div>
+        <div class="metric">
+          <span class="label">Rail (TPS_SEL)</span>
+          <span class="value" id="val-rail">3.0 V</span>
+        </div>
+        <div class="metric">
+          <span class="label">LED / Cap</span>
+          <span class="value" id="val-led-ua">0 / 1000 µA</span>
+        </div>
+        <div class="metric">
+          <span class="label">Cell / Sleep</span>
+          <span class="value" id="val-cell-ua">0 / 0 µA</span>
+        </div>
+        <div class="metric">
+          <span class="label">BLE Adv</span>
+          <span class="value" id="val-ble-adv">2000 ms</span>
+        </div>
+        <div class="metric">
+          <span class="label">AAA Autonomy</span>
+          <span class="value accent" id="val-autonomy">-- d</span>
+        </div>
+      </section>
+    </main>
+
+    <aside class="control-pane">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Hardware &amp; Power</h2>
+          <button id="btn-webble" class="btn-outline" title="Connect to physical TREE-01 via Web Bluetooth">Web BLE</button>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-sw1-short">SW1 Short Press</button>
+          <button id="btn-sw1-long">SW1 Long (Pair)</button>
+        </div>
+
+        <label class="field">
+          <span>Pack Voltage (2× AAA): <strong id="lbl-vbat">2.95 V</strong></span>
+          <input id="inp-vbat" type="range" min="1700" max="3200" step="10" value="2950" />
+        </label>
+
+        <label class="field">
+          <span>Time Scrubber: <strong id="lbl-scrub">18:00</strong></span>
+          <input id="inp-time" type="range" min="0" max="1439" step="1" value="1080" />
+        </label>
+
+        <div class="field-inline">
+          <span>Time Speed</span>
+          <div class="seg" id="timescale-seg">
+            <button data-ts="1" class="active">1×</button>
+            <button data-ts="60">60×</button>
+            <button data-ts="600">600×</button>
+          </div>
+          <button id="btn-sync-host" class="btn-sm">Sync Host</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Effects &amp; Power Cap</h2>
+        <label class="field">
+          <span>Effect</span>
+          <select id="inp-effect">
+            <option value="0">0 · Jewel Twinkle</option>
+            <option value="1">1 · Star Twinkle</option>
+            <option value="2">2 · Solid Palette</option>
+            <option value="3">3 · Candle Flicker</option>
+            <option value="4">4 · Aurora Drift</option>
+            <option value="5">5 · Garland Wave</option>
+            <option value="6">6 · Bring-up Walk</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>LED Rail Cap: <strong id="lbl-cap">1000 µA</strong> <small id="lbl-scale">(100%)</small></span>
+          <input id="inp-cap" type="range" min="100" max="2000" step="50" value="1000" />
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Speed: <strong id="lbl-speed">128</strong></span>
+            <input id="inp-speed" type="range" min="0" max="255" value="128" />
+          </label>
+          <label class="field">
+            <span>Twinkle: <strong id="lbl-twinkle">128</strong></span>
+            <input id="inp-twinkle" type="range" min="0" max="255" value="128" />
+          </label>
+        </div>
+
+        <div class="color-row">
+          <label><span>Star</span><input id="inp-star" type="color" value="#ffc24d" /></label>
+          <label><span>Primary</span><input id="inp-pri" type="color" value="#ff1412" /></label>
+          <label><span>Secondary</span><input id="inp-sec" type="color" value="#0fe03d" /></label>
+          <label class="chk"><input id="inp-sym" type="checkbox" checked /><span>Mirror A/B</span></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>24h BLE &amp; Schedule</h2>
+        <label class="field">
+          <span>Sleep-Window BLE Advertising</span>
+          <select id="inp-sleep-adv">
+            <option value="0">OFF (SW1 wake only)</option>
+            <option value="500">500 ms (fast connect)</option>
+            <option value="1000">1000 ms</option>
+            <option value="2000" selected>2000 ms (low-power default)</option>
+            <option value="5000">5000 ms (ultra-low)</option>
+          </select>
+        </label>
+
+        <div class="win-grid">
+          <div>
+            <span class="label">Morning</span>
+            <div class="win-inputs">
+              <input id="win0-s" type="time" value="06:00" />
+              <span>–</span>
+              <input id="win0-e" type="time" value="09:00" />
+            </div>
+          </div>
+          <div>
+            <span class="label">Evening</span>
+            <div class="win-inputs">
+              <input id="win1-s" type="time" value="16:00" />
+              <span>–</span>
+              <input id="win1-e" type="time" value="00:00" />
+            </div>
+          </div>
+        </div>
+        <button id="btn-apply-win" class="btn-full">Apply Schedule Windows</button>
+
+        <div class="btn-row cmd-row">
+          <button data-cmd="1">Preview 5m</button>
+          <button data-cmd="2">Sleep Now</button>
+          <button data-cmd="4">Walk Test</button>
+          <button data-cmd="6">Reset</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

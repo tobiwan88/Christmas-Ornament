@@ -1,0 +1,13 @@
+identifier: tree_01/nrf54l10/cpuapp
+name: TREE-01 (nRF54L10)
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 192
+flash: 1012
+supported:
+  - gpio
+  - adc
+  - ble

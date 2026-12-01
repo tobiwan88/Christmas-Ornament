@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config TREE_SETTINGS
+	bool "TREE-01 configuration model and persistent settings"
+	default y
+	help
+	  Enable thread-safe configuration storage and optional Zephyr settings
+	  persistence for TREE-01.

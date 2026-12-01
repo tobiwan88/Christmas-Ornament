@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+
+config TREE_SCHEDULE
+	bool "TREE-01 wall-clock scheduler and daily lighting windows"
+	default y
+	depends on TREE_SETTINGS
+	help
+	  Enable wall-clock tracking and daily active/sleep window evaluation.
+
+config TREE_SCHEDULE_DEMO_BOOT_TIME
+	bool "Initialize wall clock to 18:00 local time on boot (for sim/bring-up)"
+	depends on TREE_SCHEDULE
+	default y if TREE_SIM_BACKEND
+	default n
+	help
+	  Pre-seed wall clock to 18:00 local time at boot so simulated runs
+	  immediately enter the evening active window.

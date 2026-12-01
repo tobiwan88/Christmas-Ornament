@@ -1,0 +1,172 @@
+/*
+ * Copyright (c) 2026 TREE-01
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/regulator/nrf5x.h>
+
+/ {
+	chosen {
+		/* RTT-only board: no UART console or shell-uart */
+		zephyr,flash-controller = &rram_controller;
+		zephyr,flash = &cpuapp_rram;
+		zephyr,boot-mode = &boot_mode0;
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+
+		sw1: button_0 {
+			gpios = <&gpio1 9 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "SW1";
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+
+	aliases {
+		sw0 = &sw1;
+		mcuboot-button0 = &sw1;
+		watchdog0 = &wdt31;
+	};
+
+	zephyr,user {
+		/* TPS63900 SEL: P2.00 (low = 3.0 V sleep, high = 3.5 V lit) */
+		tps-sel-gpios = <&gpio2 0 GPIO_ACTIVE_HIGH>;
+		/* Variant B inputs (plain input, no pull on variant A per Rule 8) */
+		vbus-det-gpios = <&gpio1 10 GPIO_ACTIVE_HIGH>;
+		chg-stat-gpios = <&gpio0 0 GPIO_ACTIVE_LOW>;
+		/* Charlieplex LED lines L1..L8 in D33 order: P1.11..14, P1.05..08 */
+		led-line-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 12 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 13 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 14 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 5 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 6 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 7 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 8 GPIO_ACTIVE_HIGH>;
+		io-channels = <&adc 0>;
+	};
+};
+
+&cpuapp_sram {
+	status = "okay";
+};
+
+/* X1: 32.768 kHz ABS06-32.768KHZ-9-1-T (CL = 9 pF in soc.c formula) */
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <9000>;
+};
+
+/* X2: 32 MHz XL7EL89CKI-111YLC-32M (CL = 8 pF in soc.c formula) */
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <8000>;
+};
+
+&regulators {
+	status = "okay";
+};
+
+/* Rule 13 (D35): Keep nRF54L DC/DC disabled (LDO mode) until bench ripple/RF check passes */
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_LDO>;
+};
+
+&grtc {
+	owned-channels = <0 1 2 3 4 5 6 7 8 9 10 11>;
+	child-owned-channels = <3 4 7 8 9 10 11>;
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+&gpiote20 {
+	status = "okay";
+};
+
+&gpiote30 {
+	status = "okay";
+};
+
+&radio {
+	status = "okay";
+};
+
+&temp {
+	status = "okay";
+};
+
+&clock {
+	status = "okay";
+};
+
+/* Hardware charlieplex scan timer (9.6 kHz slot / 200 Hz frame) */
+&timer20 {
+	status = "okay";
+};
+
+&wdt31 {
+	status = "okay";
+};
+
+&gpregret1 {
+	status = "okay";
+
+	boot_mode0: boot_mode@0 {
+		compatible = "zephyr,retention";
+		status = "okay";
+		reg = <0x0 0x1>;
+	};
+};
+
+/* Rule 5 (D26): VBAT_SENSE on P1.04 (AIN0), >= 10 us acquisition time, single sample */
+&adc {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@0 {
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1_4";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 20)>;
+		zephyr,input-positive = <NRF_SAADC_AIN0>; /* P1.04 */
+		zephyr,resolution = <12>;
+	};
+};
+
+/* Unused peripherals kept disabled */
+&nfct {
+	status = "disabled";
+};
+
+&uart20 {
+	status = "disabled";
+};
+
+&uart21 {
+	status = "disabled";
+};
+
+&uart30 {
+	status = "disabled";
+};
+
+&ieee802154 {
+	status = "disabled";
+};

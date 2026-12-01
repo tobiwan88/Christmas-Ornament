@@ -1,0 +1,7 @@
+tests:
+  tree01.schedule_proto:
+    platform_allow:
+      - native_sim/native/64
+    tags:
+      - schedule
+      - protocol

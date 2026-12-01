@@ -1,0 +1,11 @@
+/*
+ * Copyright (c) 2026 TREE-01
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Optional DC/DC enablement overlay (Rule 13 / D35).
+ * Do NOT apply until bench DECA/DECRF ripple & RF sensitivity pass.
+ */
+
+&vregmain {
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};

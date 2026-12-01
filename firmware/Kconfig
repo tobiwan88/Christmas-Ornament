@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+rsource "lib/tree_matrix/Kconfig"
+rsource "lib/tree_settings/Kconfig"
+rsource "lib/tree_schedule/Kconfig"
+rsource "lib/tree_power/Kconfig"
+rsource "lib/tree_effects/Kconfig"
+rsource "lib/tree_ble/Kconfig"

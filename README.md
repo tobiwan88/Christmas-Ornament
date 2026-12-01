@@ -47,7 +47,39 @@
 
 ---
 
+## 3D Firmware Simulator (Three.js)
+
+Preview and test the ornament firmware on your desktop before flashing hardware. [`firmware/sim/run_sim.py`](firmware/sim/run_sim.py) runs the Zephyr `native_sim` firmware inside the build container and streams live telemetry over Server-Sent Events (SSE) to an interactive Three.js 3D visualizer at `http://127.0.0.1:8765`.
+
+- **3D Hardware View:** Renders the stacked Board A / Board B sandwich with glowing charlieplexed LEDs, camera presets (Front, Back, 3/4, Side Gap, Auto-Orbit), and live HUD telemetry (state, local time, `TPS_SEL` rail voltage, LED/cell current, BLE advertising interval, and estimated AAA autonomy).
+- **Interactive Controls:** Simulate `SW1` short/long presses, sweep 2× AAA pack voltage (including low-battery cutoff and hysteresis recovery), scrub 24h time at `1×` / `60×` / `600×` speed, switch between all 7 effects, adjust the LED rail current cap, customize Star/Primary/Secondary colors, and edit morning/evening schedule windows.
+- **Physical Hardware Support:** Includes a **Web BLE** button to connect directly from the browser to a physical TREE-01 ornament.
+
+### Quick Start
+
+```bash
+# First-time container setup:
+#   scripts/fw.sh image-build && scripts/fw.sh up && scripts/fw.sh init
+scripts/fw.sh up
+
+# Build the Zephyr native_sim target
+scripts/fw.sh "west build -b native_sim/native/64 -d /workspace/build/native_sim Christmas-Ornament/firmware/apps/ornament"
+
+# Start the Three.js visualizer (open http://127.0.0.1:8765)
+python3 firmware/sim/run_sim.py
+```
+
+For headless CI/smoke verification of telemetry and shell commands:
+
+```bash
+python3 firmware/sim/run_sim.py --headless-smoke
+```
+
+---
+
 ## Repository Structure
+
+- [`firmware/`](firmware/) — Zephyr / NCS firmware (`apps/ornament/`, `lib/`), unit tests, Docker setup, and the Three.js 3D simulator ([`firmware/sim/`](firmware/sim/))
 
 - [`hardware/tree-a/`](hardware/tree-a/) — Main board (SoC, RF, power, battery holder / charger, `D9–D16`, `SW1`, `TC1`)
 - [`hardware/tree-b/`](hardware/tree-b/) — Front LED board (`D1–D8`, mated male header `J4`, solid inner GND planes)
